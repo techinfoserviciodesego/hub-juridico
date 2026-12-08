@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.cache/
+.streamlit/secrets.toml
+secrets*.toml
+.env
+env.yaml
+# CSV con datos de clientes: se quedan solo en la computadora
+docs/*.csv

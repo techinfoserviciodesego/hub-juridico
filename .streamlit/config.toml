@@ -1,0 +1,64 @@
+[server]
+headless = true
+# En una computadora solo se entra desde ella misma (sin esto Streamlit escucha en toda la red).
+# En Cloud Run manda el Dockerfile: --server.address=0.0.0.0.
+address = "localhost"
+# Sirve static/ en /app/static/ (solo la página "Hub en pausa" de cerrar_por_inactividad()).
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Sin botón "Deploy" ni menú de desarrollador: la app es para usarse, no para editarse.
+toolbarMode = "viewer"
+# Si algo falla, el usuario ve un aviso genérico, no el código interno (traceback, tipo de
+# error, rutas). El detalle completo queda en la consola / en los logs de Cloud Run.
+showErrorDetails = "none"
+
+# Estilo del DESIGN.md "Arcade": lienzo blanco/gris y un solo azul (#2142E7) para
+# acción, vista activa y foco; todo lo demás en grises.
+# Dos temas (claro y oscuro); el botón de la barra superior cambia entre ellos
+# (hub/ui/comun.py, tema()). Las piezas propias se ajustan con el CSS de estilos().
+[theme]
+showWidgetBorder = true
+baseRadius = "12px"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+
+# Claro. Contraste: azul sobre blanco 6.9:1; texto #111827 sobre blanco > 17:1.
+[theme.light]
+primaryColor = "#2142E7"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F4F6"
+textColor = "#111827"
+linkColor = "#2142E7"
+borderColor = "#E5E7EB"
+dataframeHeaderBackgroundColor = "#F9FAFB"
+dataframeBorderColor = "#E5E7EB"
+# Triángulos del semáforo (:red[▲], :yellow[▲], :green[▲]): vivos, sin llegar a neón.
+redColor = "#EF4444"
+redTextColor = "#EF4444"
+# Amarillo y verde más hondos que en oscuro: sobre blanco los vivos quedaban en 1.9:1 y 2.3:1 (ahora 3.4:1 y 3.3:1).
+yellowColor = "#C27C0E"
+yellowTextColor = "#C27C0E"
+greenColor = "#16A34A"
+greenTextColor = "#16A34A"
+
+# Oscuro: fondo #161717 (pedido por Ángel, 27 nov 2026). Texto #F3F4F6 sobre él > 15:1;
+# enlaces en azul claro (#8EA2FF, 7:1) porque el azul de marca no se lee sobre oscuro.
+[theme.dark]
+primaryColor = "#2142E7"
+backgroundColor = "#161717"
+secondaryBackgroundColor = "#1F2937"
+textColor = "#F3F4F6"
+linkColor = "#8EA2FF"
+borderColor = "#2B3444"
+dataframeHeaderBackgroundColor = "#161E2E"
+dataframeBorderColor = "#2B3444"
+# Triángulos del semáforo (:red[▲], :yellow[▲], :green[▲]): vivos, sin llegar a neón.
+redColor = "#EF4444"
+redTextColor = "#EF4444"
+yellowColor = "#F5B301"
+yellowTextColor = "#F5B301"
+greenColor = "#22C55E"
+greenTextColor = "#22C55E"

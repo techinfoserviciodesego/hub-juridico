@@ -1,0 +1,31 @@
+# HUB Jurídico — DESEGO
+
+Contexto para Claude Code. Responde en **español de México**, de forma clara y simple.
+
+## Qué es
+
+- Buscador de **solo lectura** para personal de sucursal (piloto **Hermosillo**; después Monterrey,
+  Guadalajara…), que no consulta Salesforce ni Kepler. Buscan un cliente y ven si debe, en qué
+  apartado está (cobranza vigente con Prioridad Alta/Media/Baja, o cobranza jurídica con Estatus y
+  monto) y, con eso, si se le puede dar servicio.
+- Pedido por Luis (CI) en reunión de dic 2026; lo desarrolla Annatar Murillo (área de Servicio).
+- Estructura copiada del HUB de servicios (`techinfoserviciodesego/proyecto-busqueda`): Python +
+  Streamlit, lógica de datos en `hub/datos/` sin Streamlit, login Microsoft 365, Cloud Run.
+
+## Reglas de trabajo
+
+- **No escribir nada en Notion.** La integración es de solo lectura.
+- Lo más sencillo posible: pocos datos, sin filtros (lo pidió Luis).
+- **Reglas del semáforo** (`hub/datos/reglas.py`): PRELIMINARES, pendientes de confirmar con
+  Jurídico/Cobranza. Cambiarlas solo ahí.
+- **Versiones:** cada commit lleva versión con etiqueta anotada (`git tag -a vX.Y.Z`) y la versión
+  al inicio del mensaje (`v0.1.1: …`). Antes de desplegar cambios visibles, actualizar `NOVEDADES`
+  y `NOVEDADES_VERSION` en `hub/version.py` (Novedades, Mejorado, Corregido).
+
+## Pendientes
+
+1. Propiedad **Sucursal** en «Estatus Clientes Cobranza»: llegará con la carga semanal del archivo
+   de antigüedad de saldos. Mientras, la lista de la sucursal solo muestra cobranza jurídica (por `Zona`).
+2. Confirmar con Jurídico la regla de "dar o no dar servicio" por estatus.
+3. Guía corta para la sucursal de qué significa cada estatus.
+4. Bloquear dependencias con hashes (`requirements.lock`) como en el HUB de servicios.

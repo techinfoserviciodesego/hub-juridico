@@ -1,0 +1,25 @@
+# Build con caché de capas: Cloud Build empieza sin caché, así que se baja la imagen
+# anterior y se usa como --cache-from. Si el Dockerfile y requirements.txt no cambian,
+# `pip install` se salta y el build tarda segundos.
+#
+# Uso:  gcloud builds submit --config cloudbuild.yaml
+steps:
+  - name: gcr.io/cloud-builders/docker
+    entrypoint: bash
+    args: ['-c', 'docker pull ${_IMAGEN}:latest || true']
+  - name: gcr.io/cloud-builders/docker
+    env: ['DOCKER_BUILDKIT=1']
+    args:
+      - build
+      - --build-arg=BUILDKIT_INLINE_CACHE=1
+      - --cache-from=${_IMAGEN}:latest
+      - --tag=${_IMAGEN}:latest
+      - --tag=${_IMAGEN}:${BUILD_ID}
+      - .
+images:
+  - ${_IMAGEN}:latest
+  - ${_IMAGEN}:${BUILD_ID}
+substitutions:
+  _IMAGEN: us-central1-docker.pkg.dev/${PROJECT_ID}/cloud-run-source-deploy/hub-juridico
+options:
+  logging: CLOUD_LOGGING_ONLY

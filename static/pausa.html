@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub en pausa</title>
+<style>
+  body { font: 16px Inter, system-ui, sans-serif; display: grid; place-items: center; height: 100vh; margin: 0;
+         background: #fff; color: #111827; }
+  @media (prefers-color-scheme: dark) { body { background: #111827; color: #F3F4F6; } }
+  div { text-align: center; max-width: 26rem; padding: 1rem; }
+  a { display: inline-block; margin-top: 1rem; padding: .6rem 1.2rem; border-radius: 12px;
+      background: #2142E7; color: #fff; text-decoration: none; font-weight: 600; }
+</style>
+<div>
+  <h2>Hub en pausa</h2>
+  <p>Cerramos la conexión por inactividad para no gastar recursos. Al continuar sigues con tus mismos filtros.</p>
+  <a id="volver" href="/?retomar=1">Continuar</a>
+</div>
+<script>
+  // Vuelve a la misma vista de la que se salió (si el navegador la dice); si no, al inicio.
+  // ?retomar le pide a la app poner los filtros como estaban (hub/ui/comun.py).
+  try {
+    var u = new URL(document.referrer);
+    if (u.origin === location.origin) { u.searchParams.set('retomar', '1'); volver.href = u.href; }
+  } catch (e) {}
+</script>

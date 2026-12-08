@@ -1,0 +1,17 @@
+# Lo que NO se sube a Cloud Build (gcloud no usa .dockerignore para la subida).
+.git/
+.venv/
+.cache/
+.claude/
+.pytest_cache/
+__pycache__/
+*.pyc
+.env
+env.yaml
+.streamlit/secrets.toml
+secrets*.toml
+docs/
+tests/
+requirements-dev.txt
+*.pdf
+*.csv
