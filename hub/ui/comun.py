@@ -449,7 +449,7 @@ def estilos() -> None:
         .st-key-detalle { border: none !important; box-shadow: var(--sombra-tarjeta);
                           border-radius: 16px !important; padding: 2rem !important; background: var(--superficie); }
         [data-testid="stExpander"] details { border-color: var(--linea) !important; border-radius: 16px !important; }
-        /* Prospección: panel lateral del cliente (a la derecha de la tabla). Se queda a la vista al
+        /* Panel lateral del cliente (a la derecha de la tabla). Se queda a la vista al
            bajar la página y, si es más alto que la pantalla, se desplaza por dentro. */
         .st-key-panel-cliente { border: none !important; box-shadow: var(--sombra-tarjeta); border-radius: 16px !important;
                                 padding: 1.25rem 1.5rem !important; background: var(--superficie);
@@ -465,8 +465,8 @@ def estilos() -> None:
         [class*="st-key-pestana_"] button { box-shadow: none !important; padding: .35rem .25rem !important;
                                             min-height: 0 !important; font-size: .85rem; color: var(--texto); }
         [class*="st-key-pestana_on_"] button { color: var(--foco); }
-        [class*="st-key-pestana_"] [class*="st-key-pros_quitar_"] button { padding: .35rem 0 .35rem .1rem !important; opacity: .6; }
-        [class*="st-key-pestana_"] [class*="st-key-pros_quitar_"] button:hover { opacity: 1; }
+        [class*="st-key-pestana_"] [class*="st-key-quitar_"] button { padding: .35rem 0 .35rem .1rem !important; opacity: .6; }
+        [class*="st-key-pestana_"] [class*="st-key-quitar_"] button:hover { opacity: 1; }
         /* Sin cliente elegido, la columna del panel se esconde y la tabla usa todo el ancho. */
         [data-testid="stColumn"]:has(.st-key-panel-vacio) { display: none; }
         [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-panel-vacio) > [data-testid="stColumn"] {

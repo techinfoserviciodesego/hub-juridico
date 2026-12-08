@@ -87,7 +87,7 @@ def clientes_df(registros: pd.DataFrame) -> pd.DataFrame:
     Las dos tablas no comparten un número de cliente, así que se unen por nombre normalizado.
     """
     columnas = ["llave", "cliente", "claves", "sucursales", "saldo_vigente", "saldo_juridico",
-                "saldo_total", "apartados", "semaforo", "mensaje", "registros"]
+                "saldo_total", "apartados", "prioridades", "estatus_juridico", "semaforo", "mensaje", "registros"]
     if registros.empty:
         return pd.DataFrame(columns=columnas)
     filas = []
@@ -106,6 +106,8 @@ def clientes_df(registros: pd.DataFrame) -> pd.DataFrame:
             "saldo_juridico": sj,
             "saldo_total": sv + sj,
             "apartados": [a for a in ("vigente", "juridico") if (g["apartado"] == a).any()],
+            "prioridades": sorted({e for e in g.loc[g["apartado"] == "vigente", "etapa"] if e}),
+            "estatus_juridico": sorted({e for e in g.loc[g["apartado"] == "juridico", "etapa"] if e}),
             "semaforo": color,
             "mensaje": mensaje,
             "registros": len(g),
