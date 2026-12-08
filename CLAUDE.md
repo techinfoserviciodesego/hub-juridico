@@ -16,7 +16,9 @@ Contexto para Claude Code. Responde en **español de México**, de forma clara y
 ## Reglas de trabajo
 
 - **No escribir nada en Notion.** La integración es de solo lectura.
-- Lo más sencillo posible: pocos datos, sin filtros (lo pidió Luis).
+- Lo más sencillo posible: pocos datos (lo pidió Luis). Desde v0.1.2 (8 dic 2026, pedido por Annatar) hay
+  filtros a la vista (Cliente, Sucursal, Estatus jurídico, Apartado, Servicio) y el panel lateral del cliente
+  con pestañas, igual que Prospección del HUB de servicios (CSS `.st-key-panel-cliente` / `pestana_*`).
 - **Reglas del semáforo** (`hub/datos/reglas.py`): PRELIMINARES, pendientes de confirmar con
   Jurídico/Cobranza. Cambiarlas solo ahí.
 - **Versiones:** cada commit lleva versión con etiqueta anotada (`git tag -a vX.Y.Z`) y la versión
