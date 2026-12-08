@@ -50,7 +50,9 @@ _ultima_lectura: dict[str, float | None] = {"t": None}  # cuándo se leyó por �
 
 
 @st.cache_resource(ttl=_TTL_DATOS, show_spinner=False)  # la pantalla de carga es propia: pantalla_carga()
-def _datos_cacheados(forzar: bool) -> carga.Datos:
+def _datos_cacheados(forzar: bool, version: int = carga.VERSION_CACHE) -> carga.Datos:
+    """`version` solo es llave de la caché: al subir VERSION_CACHE (cambia la forma de los datos), la
+    copia en memoria vieja ya no se usa. Sin esto, tras un `git pull` la app seguía con la tabla vieja."""
     d = carga.cargar(token_notion(), entorno=entorno_notion(), forzar=forzar)
     _ultima_lectura["t"] = time.time()
     return d

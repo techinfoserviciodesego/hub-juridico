@@ -24,7 +24,8 @@ log = logging.getLogger("hub.carga")
 CACHE_DIR = Path(__file__).resolve().parents[2] / ".cache"
 # Subir este número cuando cambie la transformación de datos: así la copia en disco vieja se
 # ignora y se vuelve a leer Notion.
-VERSION_CACHE = 1
+# v2: columnas prioridades y estatus_juridico en la vista por cliente (filtros, v0.1.2).
+VERSION_CACHE = 2
 
 
 @dataclass
