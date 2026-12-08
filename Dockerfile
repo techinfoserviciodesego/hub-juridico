@@ -28,7 +28,7 @@ COPY app.py .
 RUN useradd --create-home app && mkdir .cache && chown -R app:app /app
 USER app
 
-# Los secretos (token de Notion y [auth]) NO van en la imagen: Cloud Run monta
+# El secreto (token de Notion) NO va en la imagen: Cloud Run monta
 # /secrets/secrets.toml desde Secret Manager y Streamlit lo lee desde la config global.
 # Fuera de /app/.streamlit para no tapar el config.toml (tema).
 RUN mkdir -p /home/app/.streamlit \

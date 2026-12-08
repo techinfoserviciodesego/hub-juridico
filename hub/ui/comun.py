@@ -15,7 +15,6 @@ import streamlit.components.v1 as components
 from hub import version
 from hub.datos import carga
 from hub.datos.notion import explicar_error
-from hub.ui import acceso
 
 def _secreto(clave: str) -> str:
     """Valor de una variable de entorno o, si no está, de .streamlit/secrets.toml."""
@@ -753,19 +752,6 @@ def sin_markdown(t) -> str:
     return str(t).translate(_ESCAPES_MD)
 
 
-def _perfil(nombre: str) -> None:
-    """Ícono de perfil + nombre de quien inició sesión."""
-    # Nombre completo en pantallas anchas y solo el primer nombre en las medianas (el CSS
-    # elige cuál se ve); en las angostas queda solo el ícono.
-    primero = (nombre.split() or [nombre])[0]
-    with st.container(key="perfil", horizontal=True, width="content", gap="small", vertical_alignment="center"):
-        st.markdown(":material/person:", width="content")
-        with st.container(key="perfil-nombre", width="content"):
-            st.markdown(sin_markdown(nombre), width="content")
-        with st.container(key="perfil-corto", width="content"):
-            st.markdown(sin_markdown(primero), width="content")
-
-
 # "Ayuda" aún no hace nada: se oculta hasta que tenga función (un botón muerto confunde).
 MOSTRAR_AYUDA = False
 
@@ -800,8 +786,8 @@ def idioma_y_titulo(vista: str) -> None:
 
 
 def barra_superior(titulo: str = "Consulta de clientes") -> None:
-    """Barra superior: logo a la izquierda y a la derecha "Actualizar" (azul, recarga Notion),
-    el perfil, el cambio de tema y "Cerrar sesión". Hay una sola vista, así que no lleva navegación."""
+    """Barra superior: logo a la izquierda y a la derecha "Actualizar" (azul, recarga Notion) y el
+    cambio de tema. Hay una sola vista y no hay inicio de sesión, así que no lleva navegación ni perfil."""
     idioma_y_titulo(titulo)
     with st.container(key="barra", horizontal=True, vertical_alignment="center", gap="medium"):
         st.image("assets/logo.png", width=113)  # 24px de alto
@@ -811,33 +797,11 @@ def barra_superior(titulo: str = "Consulta de clientes") -> None:
             st.session_state["forzar_recarga"] = True
             st.rerun()
         with st.container(key="cuenta", horizontal=True, width="content", gap="small"):
-            if _con_login():
-                _perfil(acceso.nombre_usuario())
             oscuro = tema() == "dark"
             if st.button("Modo claro" if oscuro else "Modo oscuro", type="tertiary",
                          icon=":material/light_mode:" if oscuro else ":material/dark_mode:",
                          help="Cambiar a modo claro" if oscuro else "Cambiar a modo oscuro"):
                 cambiar_tema()
-            if st.button("Cerrar sesión", icon=":material/logout:", type="tertiary", help="Cerrar sesión"):
-                cerrar_sesion()
-
-
-def _con_login() -> bool:
-    """True si hay una sesión de Microsoft 365 iniciada ([auth] en secrets.toml)."""
-    return acceso.auth_configurado() and bool(st.user.is_logged_in)
-
-
-def cerrar_sesion() -> None:
-    """Borra todo lo de la sesión (búsqueda, selección) y muestra la pantalla de salida.
-    Con inicio de sesión configurado, además cierra la sesión de verdad (st.logout)."""
-    st.session_state.clear()
-    if _con_login():
-        # Sin st.rerun(): un rerun descarta la redirección que borra la cookie de sesión, y al
-        # recargar la página el usuario volvía a entrar solo. Ya con la sesión nueva sale la entrada.
-        st.logout()
-        st.stop()
-    st.session_state["sesion_cerrada"] = True
-    st.rerun()
 
 
 def pie() -> None:
@@ -895,24 +859,6 @@ def novedades() -> None:
     vista = st.context.cookies.get(_COOKIE_NOVEDADES) == version.NOVEDADES_VERSION
     if not (vista or st.session_state.get("novedades_vistas")):
         _ventana_novedades()
-
-
-def pantalla_sesion_cerrada() -> None:
-    """Página de "Cerraste sesión" en lugar de la app; se llama desde app.py y detiene la página."""
-    if not st.session_state.get("sesion_cerrada"):
-        return
-
-    def volver() -> None:
-        del st.session_state["sesion_cerrada"]
-        if acceso.auth_configurado():
-            st.login()
-        else:
-            st.rerun()
-
-    con_login = acceso.auth_configurado()
-    acceso.pagina("Cerraste sesión", "Puedes volver a entrar cuando quieras.",
-                  "Entrar de nuevo con Microsoft 365" if con_login else "Entrar de nuevo", volver,
-                  microsoft=con_login)
 
 
 def encabezado(titulo: str, descripcion: str, d: carga.Datos) -> None:

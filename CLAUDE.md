@@ -10,7 +10,8 @@ Contexto para Claude Code. Responde en **español de México**, de forma clara y
   monto) y, con eso, si se le puede dar servicio.
 - Pedido por Luis (CI) en reunión de dic 2026; lo desarrolla Annatar Murillo (área de Servicio).
 - Estructura copiada del HUB de servicios (`techinfoserviciodesego/proyecto-busqueda`): Python +
-  Streamlit, lógica de datos en `hub/datos/` sin Streamlit, login Microsoft 365, Cloud Run.
+  Streamlit, lógica de datos en `hub/datos/` sin Streamlit, Cloud Run.
+- **Sin inicio de sesión** (Annatar quitó el login de Microsoft 365 el 7 dic 2026).
 
 ## Reglas de trabajo
 
